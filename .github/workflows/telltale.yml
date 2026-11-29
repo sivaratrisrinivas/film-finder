@@ -1,0 +1,24 @@
+# Copy to .github/workflows/telltale.yml in the repo you want to triage.
+# pull_request_target runs in the BASE repo context; Telltale never checks out PR code,
+# it only reads the title and body from the event payload.
+name: Telltale
+on:
+  pull_request_target:
+    types: [opened, edited]
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+jobs:
+  telltale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: sivaratrisrinivas/tell-tale/action@v0.1.1
+        with:
+          model-repo: Srini410/telltale
+          # The model repo is private for now: add a Hugging Face READ token as a repo secret named HF_TOKEN.
+          # Delete this line if the model is made public.
+          hf-token: ${{ secrets.HF_TOKEN }}
